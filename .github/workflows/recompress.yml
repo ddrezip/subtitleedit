@@ -25,7 +25,7 @@ jobs:
           latest=$(curl -s https://api.github.com/repos/SubtitleEdit/subtitleedit/releases/latest)
           tag=$(echo "$latest" | jq -r .tag_name)
           title=$(echo "$latest" | jq -r .name)
-          asset_url=$(echo "$latest" | jq -r '.assets[] | select(.name | test("SE[0-9]+\\.zip$")) | .browser_download_url')
+          asset_url=$(echo "$latest" | jq -r '.assets[] | select(.name | test("SubtitleEdit-Windows-x64\\.zip$")) | .browser_download_url')
           echo "tag=$tag" >> $GITHUB_OUTPUT
           echo "title=$title" >> $GITHUB_OUTPUT
           echo "asset_url=$asset_url" >> $GITHUB_OUTPUT
